@@ -1,0 +1,26 @@
+name: Verificación del repositorio
+
+# Se ejecuta en cada push a main y en cada Pull Request.
+# Comprueba: secretos evidentes, archivos pesados y estructura mínima.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Verificar secretos, tamaños y estructura
+        run: python3 scripts/verificar_repositorio.py

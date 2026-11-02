@@ -1,0 +1,76 @@
+# ============================================================
+# Secretos y credenciales: NUNCA versionar
+# ============================================================
+secrets.h
+**/include/secrets.h
+secrets.yaml
+**/secrets.yaml
+.env
+**/.env
+passwd
+**/passwd
+*.pem
+*.key
+*.crt
+*.p12
+credenciales*
+*_credenciales.*
+
+# Excepciones: archivos de ejemplo SIN secretos
+!secrets.example.h
+!secrets.example.yaml
+!.env.example
+
+# ============================================================
+# Firmware: compilación y entornos
+# ============================================================
+.pio/
+.pioenvs/
+.piolibdeps/
+build/
+*.bin
+*.elf
+*.map
+*.o
+.vscode/.browse*
+.vscode/ipch
+.vscode/c_cpp_properties.json
+.vscode/launch.json
+
+# ============================================================
+# Servidor: datos de ejecución (se generan en la Raspberry Pi)
+# ============================================================
+integracion/docker/ha-config/
+integracion/docker/mosquitto/data/*
+integracion/docker/mosquitto/log/*
+!integracion/docker/mosquitto/data/.gitkeep
+!integracion/docker/mosquitto/log/.gitkeep
+**/ha-config/.storage/
+**/home-assistant_v2.db*
+**/*.db-shm
+**/*.db-wal
+**/home-assistant.log*
+
+# ============================================================
+# Sistema operativo y editores
+# ============================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.idea/
+__pycache__/
+
+# ============================================================
+# Credenciales y configuración local (NUNCA versionar)
+# ============================================================
+.env
+**/.env
+**/passwd
+**/secrets.yaml
+**/secrets.yml
+**/secrets.h
+*.pem
+*.key
+*.p12

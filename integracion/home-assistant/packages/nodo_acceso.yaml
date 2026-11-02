@@ -1,0 +1,37 @@
+# Nodo 2 · Acceso RFID
+mqtt:
+  sensor:
+  - name: "Último acceso"
+    unique_id: "acceso_ultimo"
+    state_topic: "vivienda/acceso/evento/lectura"
+    value_template: "{{ value_json.resultado }}"
+    json_attributes_topic: "vivienda/acceso/evento/lectura"
+    availability_topic: "vivienda/acceso/disponibilidad"
+    payload_available: "online"
+    payload_not_available: "offline"
+  binary_sensor:
+  - name: "Salida de apertura"
+    unique_id: "acceso_salida"
+    state_topic: "vivienda/acceso/estado/salida"
+    payload_on: "ACTIVA"
+    payload_off: "INACTIVA"
+    availability_topic: "vivienda/acceso/disponibilidad"
+    payload_available: "online"
+    payload_not_available: "offline"
+  - name: "Puerta"
+    unique_id: "acceso_puerta"
+    state_topic: "vivienda/acceso/estado/puerta"
+    payload_on: "ABIERTA"
+    payload_off: "CERRADA"
+    device_class: door
+    availability_topic: "vivienda/acceso/disponibilidad"
+    payload_available: "online"
+    payload_not_available: "offline"
+  button:
+  - name: "Apertura remota"
+    unique_id: "acceso_apertura_remota"
+    command_topic: "vivienda/acceso/cmd/salida"
+    payload_press: "ABRIR"
+    availability_topic: "vivienda/acceso/disponibilidad"
+    payload_available: "online"
+    payload_not_available: "offline"

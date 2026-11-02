@@ -1,0 +1,40 @@
+# Nodo 5 · Seguridad (PIR + sirena; la cámara se integra desde la interfaz)
+mqtt:
+  binary_sensor:
+  - name: "Movimiento"
+    unique_id: "seguridad_movimiento"
+    state_topic: "vivienda/seguridad/estado/movimiento"
+    payload_on: "ON"
+    payload_off: "OFF"
+    device_class: motion
+    availability_topic: "vivienda/seguridad/disponibilidad"
+    payload_available: "online"
+    payload_not_available: "offline"
+  - name: "Sirena"
+    unique_id: "seguridad_sirena"
+    state_topic: "vivienda/seguridad/estado/sirena"
+    payload_on: "ON"
+    payload_off: "OFF"
+    device_class: sound
+    availability_topic: "vivienda/seguridad/disponibilidad"
+    payload_available: "online"
+    payload_not_available: "offline"
+  select:
+  - name: "Modo de seguridad"
+    unique_id: "seguridad_modo"
+    command_topic: "vivienda/seguridad/cmd/modo"
+    state_topic: "vivienda/seguridad/estado/modo"
+    options:
+      - "desarmado"
+      - "armado"
+    qos: 1
+    availability_topic: "vivienda/seguridad/disponibilidad"
+    payload_available: "online"
+    payload_not_available: "offline"
+  sensor:
+  - name: "Estado de la alarma"
+    unique_id: "seguridad_estado"
+    state_topic: "vivienda/seguridad/estado/modo"
+    availability_topic: "vivienda/seguridad/disponibilidad"
+    payload_available: "online"
+    payload_not_available: "offline"

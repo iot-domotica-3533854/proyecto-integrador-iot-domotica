@@ -1,0 +1,55 @@
+# Automatizaciones de referencia. Adaptar umbrales, entidades y avisos al entorno.
+# Pegar en ha-config/automations.yaml o crearlas desde la interfaz.
+- id: aviso_temperatura_alta
+  alias: "Aviso de temperatura alta"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.temperatura
+      above: 30
+      for: "00:02:00"
+  actions:
+    - action: persistent_notification.create
+      data:
+        title: "Temperatura alta"
+        message: "La temperatura es {{ states('sensor.temperatura') }} °C"
+
+- id: aviso_nodo_desconectado
+  alias: "Aviso de nodo no disponible"
+  triggers:
+    - trigger: state
+      entity_id:
+        - sensor.temperatura
+        - switch.carga_canal_1
+        - switch.electrovalvula
+        - binary_sensor.movimiento
+      to: "unavailable"
+      for: "00:01:00"
+  actions:
+    - action: persistent_notification.create
+      data:
+        title: "Nodo sin conexión"
+        message: "{{ trigger.to_state.name }} no está disponible"
+
+- id: aviso_acceso_denegado
+  alias: "Aviso de acceso denegado"
+  triggers:
+    - trigger: state
+      entity_id: sensor.ultimo_acceso
+      to: "denegado"
+  actions:
+    - action: persistent_notification.create
+      data:
+        title: "Acceso denegado"
+        message: "Intento con identificador no autorizado"
+
+- id: alarma_movimiento_armado
+  alias: "Aviso de alarma por movimiento"
+  triggers:
+    - trigger: state
+      entity_id: sensor.estado_de_la_alarma
+      to: "alarma"
+  actions:
+    - action: persistent_notification.create
+      data:
+        title: "Alarma"
+        message: "Movimiento detectado con el sistema armado"

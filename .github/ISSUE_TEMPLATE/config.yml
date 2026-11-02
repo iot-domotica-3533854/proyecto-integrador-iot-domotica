@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Guía general del proyecto
+    url: https://github.com/odorbes/proyecto-integrador-iot-domotica/blob/main/docs/00_guia_general.md
+    about: Consulte la guía general antes de abrir un Issue.
+  - name: Flujo de trabajo en GitHub
+    url: https://github.com/odorbes/proyecto-integrador-iot-domotica/blob/main/docs/07_flujo_trabajo_github.md
+    about: Ramas, commits, Pull Requests y evidencias.

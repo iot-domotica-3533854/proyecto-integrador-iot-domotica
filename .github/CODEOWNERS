@@ -1,0 +1,25 @@
+# Revisores obligatorios por carpeta.
+# Reemplace los usuarios de ejemplo por cuentas reales de GitHub y elimine el «#» inicial.
+# Si el repositorio pertenece a una organización, puede usar equipos: @organizacion/equipo-01
+#
+# Configuración común: revisión del instructor
+# *                              @usuario-instructor
+# /docs/                         @usuario-instructor
+# /integracion/                  @usuario-instructor
+# /plantillas/                   @usuario-instructor
+# /.github/                      @usuario-instructor
+# /evaluacion/                   @usuario-instructor
+#
+# Subproyectos de nodo: equipo especialista + instructor
+# /nodos/nodo-01-ambiental/          @usuario-instructor @usuario-lider-eq01
+# /nodos/nodo-02-acceso-rfid/        @usuario-instructor @usuario-lider-eq02
+# /nodos/nodo-03-cargas-corriente/   @usuario-instructor @usuario-lider-eq03
+# /nodos/nodo-04-riego-caudal/       @usuario-instructor @usuario-lider-eq04
+# /nodos/nodo-05-seguridad/          @usuario-instructor @usuario-lider-eq05
+#
+# Espacios de equipo
+# /equipos/equipo-01/            @usuario-lider-eq01
+# /equipos/equipo-02/            @usuario-lider-eq02
+# /equipos/equipo-03/            @usuario-lider-eq03
+# /equipos/equipo-04/            @usuario-lider-eq04
+# /equipos/equipo-05/            @usuario-lider-eq05

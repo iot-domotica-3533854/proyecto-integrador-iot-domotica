@@ -1,0 +1,36 @@
+# Nodo 1 · Ambiental (DHT11 + TSL2591)
+mqtt:
+  sensor:
+  - name: "Temperatura"
+    unique_id: "ambiental_temperatura"
+    state_topic: "vivienda/ambiental/tele/temperatura"
+    value_template: "{{ value_json.value }}"
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    expire_after: 60
+    availability_topic: "vivienda/ambiental/disponibilidad"
+    payload_available: "online"
+    payload_not_available: "offline"
+  - name: "Humedad relativa"
+    unique_id: "ambiental_humedad"
+    state_topic: "vivienda/ambiental/tele/humedad"
+    value_template: "{{ value_json.value }}"
+    unit_of_measurement: "%"
+    device_class: humidity
+    state_class: measurement
+    expire_after: 60
+    availability_topic: "vivienda/ambiental/disponibilidad"
+    payload_available: "online"
+    payload_not_available: "offline"
+  - name: "Iluminancia"
+    unique_id: "ambiental_iluminancia"
+    state_topic: "vivienda/ambiental/tele/iluminancia"
+    value_template: "{{ value_json.value }}"
+    unit_of_measurement: "lx"
+    device_class: illuminance
+    state_class: measurement
+    expire_after: 60
+    availability_topic: "vivienda/ambiental/disponibilidad"
+    payload_available: "online"
+    payload_not_available: "offline"

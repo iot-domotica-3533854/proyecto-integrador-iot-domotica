@@ -1,0 +1,35 @@
+# Nodo 3 · Cargas y corriente (relé + SCT013)
+mqtt:
+  switch:
+  - name: "Carga canal 1"
+    unique_id: "cargas_canal1"
+    command_topic: "vivienda/cargas/cmd/canal1"
+    state_topic: "vivienda/cargas/estado/canal1"
+    payload_on: "ON"
+    payload_off: "OFF"
+    qos: 1
+    availability_topic: "vivienda/cargas/disponibilidad"
+    payload_available: "online"
+    payload_not_available: "offline"
+  - name: "Carga canal 2"
+    unique_id: "cargas_canal2"
+    command_topic: "vivienda/cargas/cmd/canal2"
+    state_topic: "vivienda/cargas/estado/canal2"
+    payload_on: "ON"
+    payload_off: "OFF"
+    qos: 1
+    availability_topic: "vivienda/cargas/disponibilidad"
+    payload_available: "online"
+    payload_not_available: "offline"
+  sensor:
+  - name: "Corriente RMS"
+    unique_id: "cargas_corriente"
+    state_topic: "vivienda/cargas/tele/corriente"
+    value_template: "{{ value_json.value }}"
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    expire_after: 60
+    availability_topic: "vivienda/cargas/disponibilidad"
+    payload_available: "online"
+    payload_not_available: "offline"

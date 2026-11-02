@@ -1,0 +1,52 @@
+# Nodo 4 · Riego (higrómetro + YF-S401 + electroválvula)
+mqtt:
+  switch:
+  - name: "Electroválvula"
+    unique_id: "riego_valvula"
+    command_topic: "vivienda/riego/cmd/valvula"
+    state_topic: "vivienda/riego/estado/valvula"
+    payload_on: "ON"
+    payload_off: "OFF"
+    qos: 1
+    availability_topic: "vivienda/riego/disponibilidad"
+    payload_available: "online"
+    payload_not_available: "offline"
+  sensor:
+  - name: "Humedad del suelo"
+    unique_id: "riego_humedad_suelo"
+    state_topic: "vivienda/riego/tele/humedad_suelo"
+    value_template: "{{ value_json.value }}"
+    unit_of_measurement: "%"
+    device_class: moisture
+    state_class: measurement
+    expire_after: 60
+    availability_topic: "vivienda/riego/disponibilidad"
+    payload_available: "online"
+    payload_not_available: "offline"
+  - name: "Caudal"
+    unique_id: "riego_caudal"
+    state_topic: "vivienda/riego/tele/caudal"
+    value_template: "{{ value_json.value }}"
+    unit_of_measurement: "L/min"
+    state_class: measurement
+    expire_after: 300
+    availability_topic: "vivienda/riego/disponibilidad"
+    payload_available: "online"
+    payload_not_available: "offline"
+  - name: "Volumen del riego"
+    unique_id: "riego_volumen"
+    state_topic: "vivienda/riego/tele/volumen"
+    value_template: "{{ value_json.value }}"
+    unit_of_measurement: "L"
+    device_class: water
+    state_class: total_increasing
+    expire_after: 3600
+    availability_topic: "vivienda/riego/disponibilidad"
+    payload_available: "online"
+    payload_not_available: "offline"
+  - name: "Modo de riego"
+    unique_id: "riego_modo"
+    state_topic: "vivienda/riego/estado/modo"
+    availability_topic: "vivienda/riego/disponibilidad"
+    payload_available: "online"
+    payload_not_available: "offline"

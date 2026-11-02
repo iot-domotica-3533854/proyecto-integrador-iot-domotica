@@ -1,0 +1,85 @@
+name: Incidencia
+description: Fallo de hardware, firmware, red, MQTT, Home Assistant o cámara, con su diagnóstico.
+title: "[Incidencia] eqXX · nYY · "
+labels: ["incidencia"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Registre el fallo con datos observables. No copie contraseñas, tokens ni URL con credenciales.
+  - type: dropdown
+    id: equipo
+    attributes:
+      label: Equipo
+      options:
+        - Equipo 01
+        - Equipo 02
+        - Equipo 03
+        - Equipo 04
+        - Equipo 05
+    validations:
+      required: true
+  - type: dropdown
+    id: ambito
+    attributes:
+      label: Nodo o ámbito
+      options:
+        - Nodo 1 · Medición de variables ambientales
+        - Nodo 2 · Control de acceso RFID
+        - Nodo 3 · Control de cargas y medición de corriente
+        - Nodo 4 · Riego, humedad del suelo y caudal
+        - Nodo 5 · Seguridad, cámara IP y alarma
+        - Integración / servidor
+        - General / documentación
+    validations:
+      required: true
+  - type: dropdown
+    id: capa
+    attributes:
+      label: Capa donde se sospecha el fallo
+      options:
+        - Alimentación / cableado
+        - Sensor / actuador
+        - Firmware
+        - Wi-Fi / red
+        - MQTT / broker
+        - Home Assistant
+        - Cámara
+        - No determinado
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Comportamiento esperado
+    validations:
+      required: true
+  - type: textarea
+    id: observado
+    attributes:
+      label: Comportamiento observado
+      description: Incluya mensajes del monitor serie, logs de Mosquitto o capturas (como archivo en el repositorio o adjunto).
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducir
+      placeholder: "1. ...\n2. ...\n3. ..."
+  - type: textarea
+    id: diagnostico
+    attributes:
+      label: Hipótesis, diagnóstico y pruebas realizadas
+      description: Qué se descartó y cómo.
+  - type: textarea
+    id: correccion
+    attributes:
+      label: Corrección aplicada y prueba de verificación
+      description: Complete al cerrar. Indique el commit o PR de la corrección.
+  - type: checkboxes
+    id: seguridad
+    attributes:
+      label: Seguridad
+      options:
+        - label: La incidencia no implica riesgo eléctrico o ya se informó al instructor.
+          required: true

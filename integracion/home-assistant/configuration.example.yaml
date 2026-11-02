@@ -1,0 +1,10 @@
+# Copiar a ha-config/configuration.yaml
+default_config:
+
+homeassistant:
+  name: Proyecto integrador
+  time_zone: America/Bogota
+  unit_system: metric
+  packages: !include_dir_named packages
+
+automation: !include automations.yaml

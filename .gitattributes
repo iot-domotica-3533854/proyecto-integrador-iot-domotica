@@ -1,0 +1,17 @@
+# Normalización de fin de línea (Windows / Ubuntu)
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Archivos binarios: no intentar fusionar ni normalizar
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.mp4 binary
+*.mov binary
+*.zip binary
+*.fzz binary
+*.kicad_pcb text
+*.kicad_sch text

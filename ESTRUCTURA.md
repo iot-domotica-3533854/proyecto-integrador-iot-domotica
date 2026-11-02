@@ -1,0 +1,63 @@
+# Estructura del repositorio
+
+Mapa de carpetas con su propósito (generado a partir de los README). Las carpetas `equipo-02…05` y `nodo-02…05` replican la estructura de la primera.
+
+- `.github/` — Configuración que GitHub interpreta automáticamente. Los equipos no necesitan modificarla.
+  - `ISSUE_TEMPLATE/` — Formularios de Issues: tarea, incidencia, entrega de hito y transferencia
+  - `workflows/` — Verificación automática en cada push y PR (GitHub Actions)
+- `docs/` — Lectura obligatoria para todos los equipos antes de iniciar cada fase. Estos documentos gobiernan a las guías específicas de cada nodo.
+  - `fuentes/` — Índice de fichas técnicas y fuentes verificadas por guía
+  - `guias/` — Guías oficiales en PDF: general y de los cinco nodos
+- `equipos/` — Cada equipo tiene una carpeta propia donde registra su recorrido completo: contexto, organización, evidencias por fase, réplicas de los nodo…
+  - `equipo-01/` — Espacio de trabajo del equipo 01: contexto, organización, evidencias por fase, réplicas de nodos y servidor propio.
+    - `fase-1-inicio/` — Hito de aprobación: Ficha del entorno, roles, inventario, diagrama de bloques, fuentes técnicas y riesgos identificados.
+    - `fase-2-nodo-especialista/` — Hito de aprobación: El nodo especialista supera las pruebas acordadas; se registran al menos un caso normal y uno anómalo.
+    - `fase-3-transferencia-replicacion/` — Hito de aprobación: Registro de transferencia validado por el equipo receptor; cinco nodos con prueba local básica.
+    - `fase-4-servidor-integracion/` — Hito de aprobación: Servidor accesible en la red local; mensajes MQTT y entidades de los cinco nodos; configuración sin secretos.
+    - `fase-5-contextualizacion-pruebas/` — Hito de aprobación: Matriz de pruebas ejecutada; fallos y correcciones registrados; panel y reglas demostrables.
+    - `fase-6-validacion-entrega/` — Hito de aprobación: Lista de aceptación completa, expediente técnico reproducible y explicación individual de cada participante.
+      - `banco-preguntas/` — Archivo `banco-preguntas.md` con el formato de `plantillas/plantilla-banco-preguntas.md`: 30 preguntas de selección múltiple, cuatro opcione…
+      - `reflexiones-individuales/` — Un archivo por integrante: `usuario-github.md`, creado con `plantillas/plantilla-reflexion-individual.md`. Cada integrante hace su propio co…
+    - `replicas/` — Una carpeta por cada nodo que el equipo implementa a partir de la transferencia. El nodo especialista (Nodo 1 · Medición de variables ambien…
+      - `nodo-02-acceso-rfid/` — Documenta cómo el equipo 01 reprodujo este nodo a partir del paquete de transferencia del especialista. No copie el código de referencia si …
+      - `nodo-03-cargas-corriente/` — Documenta cómo el equipo 01 reprodujo este nodo a partir del paquete de transferencia del especialista. No copie el código de referencia si …
+      - `nodo-04-riego-caudal/` — Documenta cómo el equipo 01 reprodujo este nodo a partir del paquete de transferencia del especialista. No copie el código de referencia si …
+      - `nodo-05-seguridad/` — Documenta cómo el equipo 01 reprodujo este nodo a partir del paquete de transferencia del especialista. No copie el código de referencia si …
+    - `servidor/` — Configuración propia del equipo, derivada de la referencia común en `integracion/`. Nunca incluya secretos.
+      - `home-assistant/` — Paquetes de Home Assistant adaptados por el equipo
+  - `equipo-02/` — misma estructura que el primero de la serie
+  - `equipo-03/` — misma estructura que el primero de la serie
+  - `equipo-04/` — misma estructura que el primero de la serie
+  - `equipo-05/` — misma estructura que el primero de la serie
+- `evaluacion/` — Instrumentos del instructor para seguir el avance por hitos y calificar la entrega final. Los equipos los consultan para saber qué se espera…
+  - `banco-preguntas/` — El instructor consolida aquí, al final del proyecto, preguntas seleccionadas de los bancos de cada equipo (`equipos/equipo-XX/fase-6-validac…
+- `integracion/` — Referencia común para que los cinco nodos de cada equipo se integren en su Raspberry Pi 3 con el mismo contrato de comunicación.
+  - `camaras/` — Criterios para integrar la cámara IP en Home Assistant sin exponer credenciales ni vulnerar la privacidad.
+  - `docker/` — Despliegue de referencia: Mosquitto (broker MQTT) y Home Assistant Container con Docker Compose.
+    - `mosquitto/` — Configuración, datos y logs del broker (solo config se versiona)
+  - `home-assistant/` — Configuración de ejemplo basada en **paquetes**: un archivo YAML por nodo con sus entidades MQTT.
+    - `packages/` — Entidades MQTT de cada nodo (un YAML por nodo)
+  - `mqtt/` — Contrato común de comunicación entre nodos y servidor: `contrato-topicos.md`.
+  - `pruebas-aceptacion/` — Verifica el sistema integrado de cada equipo de extremo a extremo antes de la entrega final (H5–H6).
+- `nodos/` — Cada carpeta es un subproyecto técnico autónomo con la misma estructura, para facilitar el trabajo docente, la evaluación y la transferencia…
+  - `nodo-01-ambiental/` — Mide temperatura, humedad relativa e iluminancia del entorno y las publica por MQTT para su visualización y automatización en Home Assistant…
+    - `evidencias/` — Propósito: demostrar cada hito del nodo con registros verificables. Cada subcarpeta corresponde a un hito técnico de la guía del nodo.
+      - `hito-1-diseno/` — Definir requisito, revisar fichas, escoger tarjeta y elaborar diagrama y tabla de conexiones.
+      - `hito-2-validacion-local/` — Probar componentes por separado; luego ejecutar la función integrada y registrar datos.
+      - `hito-3-comunicacion/` — Definir tópicos, payloads, unidades, estados, disponibilidad y reconexión.
+      - `hito-4-integracion/` — Crear entidades, panel y automatizaciones ajustadas al entorno.
+      - `hito-5-verificacion-transferencia/` — Ejecutar pruebas normales y de fallo, documentar correcciones y entregar a otro equipo.
+    - `firmware/` — Proyecto PlatformIO de referencia. Es un esqueleto de partida con la infraestructura común (Wi-Fi, MQTT, disponibilidad, formato de mensajes…
+    - `hardware/` — Propósito: reunir el diseño eléctrico del nodo de forma que otro equipo pueda montarlo sin ayuda oral.
+      - `diagramas/` — Use diagramas propios. No se aceptan imágenes de internet como evidencia del montaje.
+    - `pruebas/` — Propósito: demostrar con resultados verificables que el nodo cumple sus criterios de aceptación, incluido el comportamiento ante fallos.
+      - `resultados/` — Archivos de texto o CSV con los datos que respaldan la matriz de pruebas. Nombre: `AAAAMMDD_PXX_descripcion.txt|csv`. No incluya credenciale…
+    - `transferencia/` — Propósito: que un equipo receptor reproduzca el nodo y su prueba clave usando solo esta documentación.
+      - `actas/` — Un archivo por equipo receptor: `AAAAMMDD_n01_eq01-eqYY.md`, creado a partir de `plantillas/plantilla-transferencia.md`.
+      - `presentacion/` — Coloque aquí el PDF de la presentación (plantilla institucional) o un archivo `enlace.md` con la URL. Tamaño máximo recomendado: 10 MB.
+  - `nodo-02-acceso-rfid/` — misma estructura que el primero de la serie
+  - `nodo-03-cargas-corriente/` — misma estructura que el primero de la serie
+  - `nodo-04-riego-caudal/` — misma estructura que el primero de la serie
+  - `nodo-05-seguridad/` — misma estructura que el primero de la serie
+- `plantillas/` — Formatos comunes para bitácoras, evidencias, pruebas, incidencias, transferencias y entrega final. Copie la plantilla al lugar indicado y no…
+- `scripts/` — Utilidades para configurar GitHub (etiquetas e hitos) y verificar el repositorio antes de cada push.
