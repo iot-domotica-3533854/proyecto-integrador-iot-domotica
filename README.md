@@ -30,8 +30,8 @@ Cada equipo contextualiza la solución en uno de estos entornos:
 - Vivienda.
 - Restaurante.
 - Tienda.
-- Hospital, exclusivamente como simulación educativa.
-- Laboratorio de electrónica.
+- Hospital.
+- Laboratorio.
 
 ## Subproyectos técnicos
 
