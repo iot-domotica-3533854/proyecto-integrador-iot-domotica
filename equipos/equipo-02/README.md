@@ -41,5 +41,10 @@ Estados: Pendiente · En curso · En revisión · Aprobado · Aprobado con limit
 3. Guarde la evidencia en la carpeta de la fase o de la réplica correspondiente y actualice su índice.
 4. Abra un PR; para cerrar un hito, abra además un Issue «Entrega de hito».
 
+<<<<<<< HEAD
 equipo 2
 
+=======
+
+Grupo 2
+>>>>>>> a9a76bc8168763908f3022c57f98c754ffb96cb4
