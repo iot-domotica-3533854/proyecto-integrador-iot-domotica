@@ -31,4 +31,3 @@ equipo-XX/
 ├── replicas/nodo-XX-*/                # réplica de cada nodo (adaptaciones + evidencias)
 └── servidor/                          # configuración propia de la Raspberry Pi (sin secretos)
 ```
-Cambio
