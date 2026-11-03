@@ -11,10 +11,10 @@ vacíos al comenzar la ejecución.
 | Equipo | Entorno | Nodo especialista inicial | Integrantes (usuarios GitHub) | Recibe transferencia de |
 |---|---|---|---|---|
 | [equipo-01](equipo-01/) | Hospital | [Nodo 1 · Ambiental](../nodos/nodo-01-ambiental/) | BurbanoQ, Chamorro, Delgado | equipos 02, 03, 04, 05 |
-| [equipo-02](equipo-02/) | Hotel | [Nodo 2 · Acceso RFID](../nodos/nodo-02-acceso-rfid/) | Altamirano, BurbanoV, Maigual, Quiñones | equipos 01, 03, 04, 05 |
-| [equipo-03](equipo-03/) | Restaurante | [Nodo 3 · Cargas y corriente](../nodos/nodo-03-cargas-corriente/) | Chicaiza, España, Miramag, Solarte | equipos 01, 02, 04, 05 |
-| [equipo-04](equipo-04/) | Laboratorio | [Nodo 4 · Riego y caudal](../nodos/nodo-04-riego-caudal/) | Cabrera, Guevara, Salazar | equipos 01, 02, 03, 05 |
-| [equipo-05](equipo-05/) | Supermercado | [Nodo 5 · Seguridad](../nodos/nodo-05-seguridad/) | Lopez, Palacios, Pimienta | equipos 01, 02, 03, 04 |
+| [equipo-02](equipo-02/) | Hotel | [Nodo 2 · Acceso RFID](../nodos/nodo-02-acceso-rfid/) | BurbanoV, Maigual, Quiñones, Miramag | equipos 01, 03, 04, 05 |
+| [equipo-03](equipo-03/) | Restaurante | [Nodo 3 · Cargas y corriente](../nodos/nodo-03-cargas-corriente/) | Chicaiza, España, Pimienta, Solarte | equipos 01, 02, 04, 05 |
+| [equipo-04](equipo-04/) | Laboratorio | [Nodo 4 · Riego y caudal](../nodos/nodo-04-riego-caudal/) | Cabrera, Guevara, Salazar, Rosero | equipos 01, 02, 03, 05 |
+| [equipo-05](equipo-05/) | Supermercado | [Nodo 5 · Seguridad](../nodos/nodo-05-seguridad/) | Altamirano, Lopez, Palacios | equipos 01, 02, 03, 04 |
 
 Si el instructor cambia la correspondencia equipo–nodo, actualice esta tabla y el README de cada equipo.
 
