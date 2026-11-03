@@ -40,3 +40,6 @@ Estados: Pendiente · En curso · En revisión · Aprobado · Aprobado con limit
 2. Cree su rama: `git switch -c equipo-04/<tema>`.
 3. Guarde la evidencia en la carpeta de la fase o de la réplica correspondiente y actualice su índice.
 4. Abra un PR; para cerrar un hito, abra además un Issue «Entrega de hito».
+
+
+Prueba de actualización
