@@ -21,3 +21,4 @@ Hito de aprobación: Ficha del entorno, roles, inventario, diagrama de bloques, 
 ## Solicitud de revisión
 
 Issue «Entrega de hito»: # · Fecha: ____ · Resultado: ____ · Limitaciones declaradas: ____
+en revision    ------
