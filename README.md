@@ -16,9 +16,9 @@ El trabajo está distribuido en seis repositorios. Este es el repositorio oficia
 |---|---|---|
 | [`proyecto-integrador-iot-domotica`](https://github.com/iot-domotica-3533854/proyecto-integrador-iot-domotica) (este repositorio) | Guías, arquitectura común, integración de referencia, plantillas y evaluación | Instructor |
 | [`nodo-01-ambiental`](https://github.com/iot-domotica-3533854/nodo-1-ambiental) | Subproyecto del nodo 1 y gestión del equipo-01 | equipo-01 |
-| [`nodo-02-acceso-rfid`](https://github.com/iot-domotica-3533854/nodo-2-acceso-rfid) | Subproyecto del nodo 2 y gestión del equipo-02 | equipo-02 |
-| [`nodo-03-cargas-corriente`](https://github.com/iot-domotica-3533854/nodo-3-cargas-corriente) | Subproyecto del nodo 3 y gestión del equipo-03 | equipo-03 |
-| [`nodo-04-riego-caudal`](https://github.com/iot-domotica-3533854/nodo-4-riego-caudal) | Subproyecto del nodo 4 y gestión del equipo-04 | equipo-04 |
+| [`nodo-02-acceso-rfid`](https://github.com/iot-domotica-3533854/nodo-2-acceso) | Subproyecto del nodo 2 y gestión del equipo-02 | equipo-02 |
+| [`nodo-03-cargas-corriente`](https://github.com/iot-domotica-3533854/nodo-3-cargas) | Subproyecto del nodo 3 y gestión del equipo-03 | equipo-03 |
+| [`nodo-04-riego-caudal`](https://github.com/iot-domotica-3533854/nodo-4-riego) | Subproyecto del nodo 4 y gestión del equipo-04 | equipo-04 |
 | [`nodo-05-seguridad`](https://github.com/iot-domotica-3533854/nodo-5-seguridad) | Subproyecto del nodo 5 y gestión del equipo-05 | equipo-05 |
 
 ## Cómo está organizado este repositorio
@@ -43,9 +43,9 @@ Cada equipo contextualiza la solución en uno de estos entornos: Hospital, Hotel
 | Equipo | Entorno | Nodo especialista | Integrantes (usuarios GitHub) | Recibe transferencia de |
 |---|---|---|---|---|
 | [equipo-01](https://github.com/iot-domotica-3533854/nodo-1-ambiental) | Hospital | [Nodo 1 · Ambiental](https://github.com/iot-domotica-3533854/nodo-1-ambiental) | BurbanoQ, Chamorro, Delgado | equipos 02, 03, 04, 05 |
-| [equipo-02](https://github.com/iot-domotica-3533854/nodo-2-acceso-rfid) | Hotel | [Nodo 2 · Acceso RFID](https://github.com/iot-domotica-3533854/nodo-2-acceso-rfid) | BurbanoV, Maigual, Miramag | equipos 01, 03, 04, 05 |
-| [equipo-03](https://github.com/iot-domotica-3533854/nodo-3-cargas-corriente) | Restaurante | [Nodo 3 · Cargas y corriente](https://github.com/iot-domotica-3533854/nodo-3-cargas-corriente) | Chicaiza, España, Solarte | equipos 01, 02, 04, 05 |
-| [equipo-04](https://github.com/iot-domotica-3533854/nodo-4-riego-caudal) | Laboratorio | [Nodo 4 · Riego y caudal](https://github.com/iot-domotica-3533854/nodo-4-riego-caudal) | Cabrera, Guevara, Salazar, Rosero | equipos 01, 02, 03, 05 |
+| [equipo-02](https://github.com/iot-domotica-3533854/nodo-2-acceso) | Hotel | [Nodo 2 · Acceso RFID](https://github.com/iot-domotica-3533854/nodo-2-acceso) | BurbanoV, Maigual, Miramag | equipos 01, 03, 04, 05 |
+| [equipo-03](https://github.com/iot-domotica-3533854/nodo-3-cargas) | Restaurante | [Nodo 3 · Cargas y corriente](https://github.com/iot-domotica-3533854/nodo-3-cargas) | Chicaiza, España, Solarte | equipos 01, 02, 04, 05 |
+| [equipo-04](https://github.com/iot-domotica-3533854/nodo-4-riego) | Laboratorio | [Nodo 4 · Riego y caudal](https://github.com/iot-domotica-3533854/nodo-4-riego) | Cabrera, Guevara, Salazar, Rosero | equipos 01, 02, 03, 05 |
 | [equipo-05](https://github.com/iot-domotica-3533854/nodo-5-seguridad) | Supermercado | [Nodo 5 · Seguridad](https://github.com/iot-domotica-3533854/nodo-5-seguridad) | Altamirano, Lopez, Palacios | equipos 01, 02, 03, 04 |
 
 Si el instructor cambia la correspondencia equipo–nodo, debe actualizar esta tabla y el README del repositorio de nodo afectado.
@@ -55,9 +55,9 @@ Si el instructor cambia la correspondencia equipo–nodo, debe actualizar esta t
 | Nodo | Función | Componentes base | Repositorio |
 |---|---|---|---|
 | 1. Ambiental | Temperatura, humedad relativa e iluminación | DHT11, TSL2591 | [`nodo-01-ambiental`](https://github.com/iot-domotica-3533854/nodo-1-ambiental) |
-| 2. Acceso | Lectura RFID y control de apertura simulada | RC522, dos tags, relé/indicador de baja tensión | [`nodo-02-acceso-rfid`](https://github.com/iot-domotica-3533854/nodo-2-acceso-rfid) |
-| 3. Cargas | Conmutación de cargas de baja tensión y medición de corriente | Relé de dos canales, SCT013 con acondicionamiento | [`nodo-03-cargas-corriente`](https://github.com/iot-domotica-3533854/nodo-3-cargas-corriente) |
-| 4. Riego | Humedad del suelo, caudal y control de válvula | Higrómetro capacitivo, YF-S401, electroválvula 12 V | [`nodo-04-riego-caudal`](https://github.com/iot-domotica-3533854/nodo-4-riego-caudal) |
+| 2. Acceso | Lectura RFID y control de apertura simulada | RC522, dos tags, relé/indicador de baja tensión | [`nodo-02-acceso-rfid`](https://github.com/iot-domotica-3533854/nodo-2-acceso) |
+| 3. Cargas | Conmutación de cargas de baja tensión y medición de corriente | Relé de dos canales, SCT013 con acondicionamiento | [`nodo-03-cargas-corriente`](https://github.com/iot-domotica-3533854/nodo-3-cargas) |
+| 4. Riego | Humedad del suelo, caudal y control de válvula | Higrómetro capacitivo, YF-S401, electroválvula 12 V | [`nodo-04-riego-caudal`](https://github.com/iot-domotica-3533854/nodo-4-riego) |
 | 5. Seguridad | Movimiento, cámara IP y señalización acústica | PIR HC-SR501, cámara IP, sirena 12 V | [`nodo-05-seguridad`](https://github.com/iot-domotica-3533854/nodo-5-seguridad) |
 
 ## Arquitectura común
