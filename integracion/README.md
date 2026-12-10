@@ -8,6 +8,7 @@
 | [`docker/`](docker/) | `docker-compose.yml` con Mosquitto y Home Assistant, configuración del broker e instalación en la Raspberry Pi |
 | [`home-assistant/`](home-assistant/) | Configuración de ejemplo, paquetes MQTT por nodo y automatizaciones de referencia |
 | [`camaras/`](camaras/) | Integración de la cámara IP del Nodo 5 y criterios de privacidad |
+| [`procedimiento/`](procedimiento/) | Procedimiento de integración de nodos en 11 pasos |
 | [`pruebas-aceptacion/`](pruebas-aceptacion/) | Matriz extremo a extremo y acta de aceptación A1–A6 |
 
 ## Arquitectura
